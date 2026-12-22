@@ -1,6 +1,11 @@
 {
   "name": "usage-panel",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Right-hand pane with live token usage, context window, cost, plan limits and lifetime totals",
+  "author": { "name": "Liminality Visions", "url": "https://github.com/Liminality-Visions" },
+  "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
+  "repository": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
+  "keywords": ["usage", "tokens", "cost", "limits", "context"],
+  "engines": { "claude-code": ">=2.1.333" },
   "types": "./types/index.d.ts"
 }

@@ -1,13 +1,17 @@
 {
-  "name": "usagedial",
-  "displayName": "UsageDial",
+  "name": "usage-dial",
+  "displayName": "Usage Dial",
   "version": "0.4.0",
   "description": "A live dial for your Claude usage: context window, plan limits, credits, cost, tokens and lines of code",
   "author": { "name": "Liminality Visions", "url": "https://github.com/Liminality-Visions" },
   "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
   "repository": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
   "license": "MIT",
-  "keywords": ["usage", "tokens", "cost", "limits", "context"],
+  "icon": "./.claude-plugin/icon.svg",
+  "documentationUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#readme",
+  "supportUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude/issues",
+  "privacyPolicyUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#your-data",
+  "keywords": ["usage", "tokens", "cost", "limits", "context", "credits", "lines-of-code", "dashboard"],
   "engines": { "claude-code": ">=2.1.333" },
   "types": "./types/index.d.ts"
 }

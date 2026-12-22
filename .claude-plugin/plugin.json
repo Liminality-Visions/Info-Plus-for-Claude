@@ -5,6 +5,7 @@
   "author": { "name": "Liminality Visions", "url": "https://github.com/Liminality-Visions" },
   "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
   "repository": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
+  "license": "MIT",
   "keywords": ["usage", "tokens", "cost", "limits", "context"],
   "engines": { "claude-code": ">=2.1.333" },
   "types": "./types/index.d.ts"

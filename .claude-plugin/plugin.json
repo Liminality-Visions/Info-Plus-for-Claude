@@ -1,6 +1,6 @@
 {
   "name": "usage-panel",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Right-hand pane with live token usage, context window, cost, plan limits and lifetime totals",
   "author": { "name": "Liminality Visions", "url": "https://github.com/Liminality-Visions" },
   "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",

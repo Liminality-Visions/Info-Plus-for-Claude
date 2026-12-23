@@ -1,9 +1,12 @@
 {
-  "name": "usage-dial",
-  "displayName": "Usage Dial",
-  "version": "0.5.0",
-  "description": "A live dial for your Claude usage: context window, plan limits, credits, cost, tokens and lines of code",
-  "author": { "name": "Liminality Visions", "url": "https://github.com/Liminality-Visions" },
+  "name": "info-plus",
+  "displayName": "Info+ for Claude",
+  "version": "0.6.0",
+  "description": "Your Claude usage and your saved prompts, in one line above the message box: limits, cost, tokens and lines of code, and the prompts you type again and again",
+  "author": {
+    "name": "Liminality Visions",
+    "url": "https://github.com/Liminality-Visions"
+  },
   "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
   "repository": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
   "license": "MIT",
@@ -11,7 +14,21 @@
   "documentationUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#readme",
   "supportUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude/issues",
   "privacyPolicyUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#your-data",
-  "keywords": ["usage", "tokens", "cost", "limits", "context", "credits", "lines-of-code", "dashboard"],
-  "engines": { "claude-code": ">=2.1.333" },
+  "keywords": [
+    "usage",
+    "tokens",
+    "cost",
+    "limits",
+    "context",
+    "credits",
+    "lines-of-code",
+    "prompts",
+    "templates",
+    "snippets",
+    "dashboard"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.339"
+  },
   "types": "./types/index.d.ts"
 }

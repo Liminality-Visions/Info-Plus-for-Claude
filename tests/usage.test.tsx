@@ -84,8 +84,9 @@ function engine(on: On, { stored, files = {}, now = NOW }: { stored?: Record<str
     store: new Values(stored),
     state: new Values(),
     clock: mock.clock(on, { now }),
-    env: { HOME: '/home/me' },
-    project: { root: '/home/me/work', isGit: true, files: {} },
+    // Not /home: on a Mac that is a network location to Claude Code, which won't look for git there.
+    env: { HOME: '/Users/me' },
+    project: { root: '/Users/me/work', isGit: true, files: {} },
     counted: [],
   }
   on('session.root', () => ({ value: it.project.root }))
@@ -417,7 +418,7 @@ test('a weekly limit for one model goes by its name', async ($, on) => {
 test('of two older copies the newer name is the one brought over', async ($, on) => {
   const saved = (costUsd: number) =>
     JSON.stringify({ lifetime: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, messages: 0, replies: 0, sessions: 1, costUsd, since: '2026-01-01T00:00:00Z', sessionCosts: { x: costUsd } } })
-  const folder = '/home/me/.claude/plugins/store'
+  const folder = '/Users/me/.claude/plugins/store'
   engine(on, { files: { [`${folder}/usage-panel_claude-usage-panel-b68933c2d13f.json`]: saved(7), [`${folder}/usage-dial_claude-usage-panel-88da9f564779.json`]: saved(9), [`${folder}/other_x-1.json`]: saved(99) } })
   await $.session.start(START)
   expect((await $.command.run(run(''))).text).toContain('$9.00 all time')
@@ -426,7 +427,7 @@ test('of two older copies the newer name is the one brought over', async ($, on)
 test('what Usage Dial saved is brought over, before what it had taken over itself', async ($, on) => {
   const saved = (costUsd: number, more = {}) =>
     JSON.stringify({ lifetime: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, messages: 0, replies: 0, sessions: 1, costUsd, since: '2026-01-01T00:00:00Z', sessionCosts: { x: costUsd }, isMoved: true }, ...more })
-  const folder = '/home/me/.claude/plugins/store'
+  const folder = '/Users/me/.claude/plugins/store'
   const it = engine(on, {
     files: {
       [`${folder}/usage-panel_claude-usage-panel-b68933c2d13f.json`]: saved(7),
@@ -459,7 +460,7 @@ test('on Windows the old totals are found where HOME is another folder', async (
 
 for (const event of ['fs.list', 'fs.read', 'store.set credits'])
   test(`old totals that do not come over because of a failed ${event} do at the next start, with what was counted since`, async ($, on) => {
-    const it = engine(on, { files: { [`/home/me${STORE}/${OLD}`]: old() } })
+    const it = engine(on, { files: { [`/Users/me${STORE}/${OLD}`]: old() } })
     it.failing = event
     it.cost = 3
     await $.session.start(START)
@@ -477,7 +478,7 @@ for (const event of ['fs.list', 'fs.read', 'store.set credits'])
   })
 
 test('a newer old file that is broken leaves the older one to be used', async ($, on) => {
-  engine(on, { files: { [`/home/me${STORE}/${OLD}`]: old(), [`/home/me${STORE}/usage-dial_claude-usage-panel-88da9f564779.json`]: '' } })
+  engine(on, { files: { [`/Users/me${STORE}/${OLD}`]: old(), [`/Users/me${STORE}/usage-dial_claude-usage-panel-88da9f564779.json`]: '' } })
   await $.session.start(START)
   expect((await $.command.run(run(''))).text).toContain('$7.00 all time')
 })
@@ -487,7 +488,7 @@ test("a mod installed under the marketplace's old name does not take its own fil
   const it = engine(on, { files })
   it.cost = 4
   await $.session.start(START)
-  files[`/home/me${STORE}/usage-dial_claude-usage-panel-88da9f564779.json`] = JSON.stringify({ lifetime: it.store.get('lifetime').value })
+  files[`/Users/me${STORE}/usage-dial_claude-usage-panel-88da9f564779.json`] = JSON.stringify({ lifetime: it.store.get('lifetime').value })
   await $.session.start(START)
   expect((await $.command.run(run(''))).text).toContain('$4.00 all time')
   expect(it.store.get('lifetime').value.sessions).toBe(1)
@@ -524,7 +525,7 @@ test("Claude's edit does not wait for its lines to be counted", async ($, on) =>
 })
 
 test('an old file that cannot be read leaves a fresh start', async ($, on) => {
-  engine(on, { files: { '/home/me/.claude/plugins/store/usage-panel_claude-usage-panel-b68933c2d13f.json': '{ broken' } })
+  engine(on, { files: { '/Users/me/.claude/plugins/store/usage-panel_claude-usage-panel-b68933c2d13f.json': '{ broken' } })
   await $.session.start(START)
   expect((await $.command.run(run(''))).text).toContain('$0.00 all time')
 })
@@ -534,7 +535,7 @@ test('what was saved under the old name is brought over once', async ($, on) => 
     lifetime: { input: 700, output: 300, cacheRead: 0, cacheWrite: 0, messages: 9, replies: 8, sessions: 4, costUsd: 7, since: '2026-01-01T00:00:00Z', sessionCosts: { 'session-a': 2, x: 5 } },
     credits: { balanceUsd: 12.78, setAt: '2026-01-02T00:00:00Z', spentUsd: 2 },
   }
-  const it = engine(on, { files: { '/home/me/.claude/plugins/store/usage-panel_claude-usage-panel-b68933c2d13f.json': JSON.stringify(old) } })
+  const it = engine(on, { files: { '/Users/me/.claude/plugins/store/usage-panel_claude-usage-panel-b68933c2d13f.json': JSON.stringify(old) } })
   it.cost = 3
   await $.session.start(START)
   expect((await $.command.run(run('credits'))).text).toContain('$10.78 left')
@@ -1313,7 +1314,7 @@ test('the page says how many lines of code the whole project has, and keeps up w
   expect(await reads('1,239')).toBe(true)
   expect(await reads('in 4 files, mostly TypeScript')).toBe(true)
   expect(it.counted.length).toBe(1)
-  expect(it.counted[0]).toMatchObject({ cwd: '/home/me/work' })
+  expect(it.counted[0]).toMatchObject({ cwd: '/Users/me/work' })
   expect(it.counted[0]!.argv).toContain('--untracked')
   // Nothing changed, so git is left alone.
   await it.clock.advance(120_000)
@@ -1333,10 +1334,10 @@ test('the page says how many lines of code the whole project has, and keeps up w
 })
 
 for (const [what, project, isCounted] of [
-  ['a folder without git', { root: '/home/me/work', isGit: false }, true],
-  ['the home folder', { root: '/home/me', isGit: false }, false],
-  ['the folder of all homes', { root: '/home', isGit: false }, false],
-  ['a home folder that is a repository', { root: '/home/me', isGit: true }, true],
+  ['a folder without git', { root: '/Users/me/work', isGit: false }, true],
+  ['the home folder', { root: '/Users/me', isGit: false }, false],
+  ['the folder of all homes', { root: '/Users', isGit: false }, false],
+  ['a home folder that is a repository', { root: '/Users/me', isGit: true }, true],
 ] as const) {
   test(`${what} is ${isCounted ? '' : 'not '}counted`, async ($, on) => {
     const it = engine(on)
@@ -1355,7 +1356,7 @@ for (const [what, project, isCounted] of [
 test('where git can not count, the page goes without and does not keep asking', async ($, on) => {
   const it = engine(on)
   it.isShown = true
-  it.project = { root: '/home/me/work', isGit: true, files: { 'a.py': 7 }, exitCode: 128 }
+  it.project = { root: '/Users/me/work', isGit: true, files: { 'a.py': 7 }, exitCode: 128 }
   await $.session.start(START)
   await it.clock.advance(300_000)
   expect(it.counted.length).toBe(1)

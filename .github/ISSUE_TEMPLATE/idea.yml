@@ -1,0 +1,29 @@
+name: I have an idea
+description: Suggest something Info+ could do, or do better
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Say what is slow, missing or annoying today. Leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Info+ to do?
+      description: A sketch or a screenshot helps, but words are enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where would you use it?
+      multiple: true
+      options:
+        - Desktop app, Local chat
+        - Cloud chat
+        - Terminal
+        - VS Code
+        - Mobile app
+        - Not sure

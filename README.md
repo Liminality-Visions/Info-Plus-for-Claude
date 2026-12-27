@@ -6,7 +6,7 @@ A Claude Code mod that puts two things a press away, in one quiet line above the
 
 ![Info+ sending a prompt three times by itself, with the run count above the message box](assets/repeat-demo.gif)
 
-*A real recording: the prompt is sent once and runs three times.*
+*A real recording: the prompt is sent once and runs three times.* [Watch the full demo on YouTube](https://www.youtube.com/watch?v=qaRZUhdSBFQ) (3½ minutes, no sound).
 
 ![Info+ as a line above the message box with New chat in green, then with a prompt repeating, and with the Prompts page, a prompt's blanks and the Usage & Code page open](assets/pane.png)
 

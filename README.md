@@ -2,6 +2,8 @@
 
 # Info+ for Claude
 
+[![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/liminality-visions-info-plus)](https://www.claudepluginhub.com/plugins/liminality-visions-info-plus?ref=badge)
+
 A Claude Code mod that puts two things a press away, in one quiet line above the message box: your **usage**, live, and the **prompts** you type again and again. A prompt can also [**repeat**](#repeat-a-prompt): it goes to Claude again each time Claude finishes, as many times as you set or until you stop it. When a chat gets long, [**New chat**](#new-chat) carries on in a fresh one, so that each message uses less.
 
 ![Info+ sending a prompt three times by itself, with the run count above the message box](assets/repeat-demo.gif)

@@ -3,6 +3,9 @@
 # Info+ for Claude
 
 [![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/liminality-visions-info-plus)](https://www.claudepluginhub.com/plugins/liminality-visions-info-plus?ref=badge)
+[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Liminality-Visions--Info-Plus-for-Claude--info-plus-reach.svg)](https://mods.aidojo.si/mods/Liminality-Visions--Info-Plus-for-Claude--info-plus/)
+[![validates](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Liminality-Visions--Info-Plus-for-Claude--info-plus-validates.svg)](https://mods.aidojo.si/mods/Liminality-Visions--Info-Plus-for-Claude--info-plus/)
+
 
 A Claude Code mod that puts two things a press away, in one quiet line above the message box: your **usage**, live, and the **prompts** you type again and again. A prompt can also [**repeat**](#repeat-a-prompt): it goes to Claude again each time Claude finishes, as many times as you set or until you stop it. When a chat gets long, [**New chat**](#new-chat) carries on in a fresh one, so that each message uses less.
 
